@@ -1,27 +1,28 @@
-# MACHINE BREATH
+# SOFT PULSE
 
-An avant-garde techno interaction ritual in pure monochrome.
+A calming BPM-synced breathing interface built with p5.js.
 
 ---
 
-## Overview
+## Features
 
-A p5.js-based audiovisual instrument inspired by:
-- Techno rhythm and industrial soundscapes
-- Carol Christian Poell's philosophy of decay and material honesty
-- Brutalist geometry and glitch aesthetics
-- Early electronic machines and sensory reduction
-
-Each keystroke triggers synchronized sound and motion. The system breathes. The system decays.
+- **Pulse-Based Timing** — All visuals sync to a steady BPM (adjustable 60-140)
+- **Soft Breathing Animation** — Orbs expand 2-4% on each beat with smooth easing
+- **Minimalist Shapes** — Clean circles with gentle glow and micro-motion
+- **Audio-Reactive** — Soft tones play on beat, harmonics every 4 beats
+- **Floating Motion** — Ambient orbs drift with organic swaying
+- **Ripple Effects** — Click anywhere to create expanding waves
+- **Smooth Loops** — All animations use easing curves, no hard cuts
 
 ---
 
 ## Running
 
-Open `index.html` in a modern browser (Chrome/Firefox/Safari recommended).
-
-Or serve locally:
 ```bash
+# Option 1: Open directly
+open index.html
+
+# Option 2: Local server
 npx serve .
 ```
 
@@ -29,36 +30,38 @@ npx serve .
 
 ## Controls
 
-| Key | Action |
-|-----|--------|
-| **A** | Seam Tear — vertical split with thread recoil |
-| **S** | Industrial Press — compression from above/below |
-| **D** | Stitch Puncture — radiating needle bursts |
-| **F** | Breathing Grid — hold to inhale, release to exhale |
-| **G** | Fracture Propagation — jagged crack growth |
-| **H** | Signal Interference — CRT scan line glitch |
-| **J** | Mechanical Heartbeat — cardiac pulse circle |
-| **K** | Entropy Accumulator — permanent system degradation |
+| Input | Action |
+|-------|--------|
+| **↑ / ↓** | Adjust BPM (60-140) |
+| **SPACE** | Manual beat trigger |
+| **CLICK** | Create ripple + particles |
 
 ---
 
-## Philosophy
+## Visual System
 
-The machine does not perform for you.
-You perform for the machine.
+- Central breathing orb (4% expansion on beat)
+- 6 surrounding orbs in ring formation (2.5% expansion)
+- 8 floating ambient orbs with drift motion
+- Particles spawn on beat and drift upward
+- Ripples expand from center every 2 beats
+- Soft glow intensifies on beat, fades between
 
-Your keystrokes are its oxygen.
-When you stop, it slows.
-When you leave, it dies.
+---
+
+## Color Palette
+
+- Background: Deep soft blue (#0d0d1a)
+- Primary: Soft cyan
+- Secondary: Soft purple
+- Accent: Soft pink
+- All colors in HSB with low saturation for dreamy feel
 
 ---
 
 ## Technical
 
-- **Visuals**: p5.js canvas rendering
-- **Audio**: Web Audio API synthesis (no samples)
-- **Architecture**: Class-based animation system with entropy accumulation
-
----
-
-*No rights reserved. Decay freely.*
+- **Framework**: p5.js
+- **Audio**: Web Audio API (no samples)
+- **BPM Range**: 60-140
+- **Default BPM**: 90

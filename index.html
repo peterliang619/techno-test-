@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MACHINE BREATH</title>
+  <title>SOFT PULSE</title>
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400&display=swap');
+
     * {
       margin: 0;
       padding: 0;
@@ -13,9 +15,10 @@
 
     html, body {
       overflow: hidden;
-      background: #000;
+      background: #0d0d1a;
       width: 100%;
       height: 100%;
+      font-family: 'Quicksand', sans-serif;
     }
 
     canvas {
@@ -28,136 +31,147 @@
       left: 0;
       width: 100%;
       height: 100%;
-      background: #000;
+      background: radial-gradient(ellipse at center, #1a1a2e 0%, #0d0d1a 100%);
       display: none;
+      justify-content: center;
+      align-items: center;
       z-index: 1000;
       transition: opacity 0.5s ease;
     }
 
     .instructions-content {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      color: #fff;
-      font-family: 'Courier New', monospace;
       text-align: center;
-      max-width: 600px;
-      padding: 20px;
+      max-width: 500px;
+      padding: 40px;
     }
 
     .instructions-content h1 {
-      font-size: 24px;
-      font-weight: normal;
-      letter-spacing: 8px;
-      margin-bottom: 40px;
-      text-transform: uppercase;
-    }
-
-    .instructions-content p {
-      font-size: 12px;
-      line-height: 2;
+      font-size: 32px;
+      font-weight: 300;
+      letter-spacing: 12px;
       margin-bottom: 20px;
-      letter-spacing: 2px;
+      color: #a8d8ea;
+      text-transform: uppercase;
+      text-shadow: 0 0 30px rgba(168, 216, 234, 0.5);
+    }
+
+    .instructions-content .subtitle {
+      font-size: 12px;
+      letter-spacing: 4px;
+      color: #c9b1ff;
       opacity: 0.7;
+      margin-bottom: 50px;
     }
 
-    .key-list {
-      text-align: left;
+    .orb-preview {
+      width: 80px;
+      height: 80px;
+      margin: 40px auto;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #a8d8ea, #6b5b95);
+      box-shadow:
+        0 0 60px rgba(168, 216, 234, 0.4),
+        0 0 100px rgba(168, 216, 234, 0.2);
+      animation: breathe 2s ease-in-out infinite;
+    }
+
+    @keyframes breathe {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow:
+          0 0 60px rgba(168, 216, 234, 0.4),
+          0 0 100px rgba(168, 216, 234, 0.2);
+      }
+      50% {
+        transform: scale(1.04);
+        box-shadow:
+          0 0 80px rgba(168, 216, 234, 0.6),
+          0 0 120px rgba(168, 216, 234, 0.3);
+      }
+    }
+
+    .controls {
       margin: 40px 0;
-    }
-
-    .key-item {
-      display: flex;
-      justify-content: space-between;
-      margin: 10px 0;
+      color: #8a8aab;
       font-size: 11px;
-      letter-spacing: 1px;
+      letter-spacing: 2px;
+      line-height: 2.5;
     }
 
-    .key-item .key {
-      font-weight: bold;
-      opacity: 1;
-      min-width: 30px;
-    }
-
-    .key-item .desc {
-      opacity: 0.5;
-      text-align: right;
+    .controls .key {
+      display: inline-block;
+      padding: 4px 12px;
+      background: rgba(168, 216, 234, 0.1);
+      border-radius: 4px;
+      color: #a8d8ea;
+      margin: 0 5px;
     }
 
     .start-prompt {
       margin-top: 50px;
-      font-size: 10px;
-      letter-spacing: 4px;
-      animation: pulse 2s ease-in-out infinite;
+      font-size: 13px;
+      letter-spacing: 6px;
+      color: #c9b1ff;
+      animation: pulse-soft 2s ease-in-out infinite;
     }
 
-    @keyframes pulse {
-      0%, 100% { opacity: 0.3; }
+    @keyframes pulse-soft {
+      0%, 100% { opacity: 0.4; }
       50% { opacity: 1; }
     }
 
     .divider {
-      width: 100px;
+      width: 60px;
       height: 1px;
-      background: #fff;
+      background: linear-gradient(90deg, transparent, #6b5b95, transparent);
       margin: 30px auto;
-      opacity: 0.3;
+    }
+
+    /* BPM indicator */
+    #bpm-display {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: rgba(168, 216, 234, 0.5);
+      z-index: 100;
     }
   </style>
 </head>
 <body>
   <div id="instructions">
     <div class="instructions-content">
-      <h1>Machine Breath</h1>
+      <h1>Soft Pulse</h1>
+      <p class="subtitle">A Breathing Interface</p>
 
-      <p>AN AVANT-GARDE TECHNO RITUAL<br>IN PURE MONOCHROME</p>
+      <div class="orb-preview"></div>
 
       <div class="divider"></div>
 
-      <div class="key-list">
-        <div class="key-item">
-          <span class="key">A</span>
-          <span class="desc">SEAM TEAR</span>
-        </div>
-        <div class="key-item">
-          <span class="key">S</span>
-          <span class="desc">INDUSTRIAL PRESS</span>
-        </div>
-        <div class="key-item">
-          <span class="key">D</span>
-          <span class="desc">STITCH PUNCTURE</span>
-        </div>
-        <div class="key-item">
-          <span class="key">F</span>
-          <span class="desc">BREATHING GRID (HOLD)</span>
-        </div>
-        <div class="key-item">
-          <span class="key">G</span>
-          <span class="desc">FRACTURE PROPAGATION</span>
-        </div>
-        <div class="key-item">
-          <span class="key">H</span>
-          <span class="desc">SIGNAL INTERFERENCE</span>
-        </div>
-        <div class="key-item">
-          <span class="key">J</span>
-          <span class="desc">MECHANICAL HEARTBEAT</span>
-        </div>
-        <div class="key-item">
-          <span class="key">K</span>
-          <span class="desc">ENTROPY ACCUMULATOR</span>
-        </div>
+      <div class="controls">
+        <span class="key">↑</span> <span class="key">↓</span> Adjust BPM<br>
+        <span class="key">SPACE</span> Manual Beat<br>
+        <span class="key">CLICK</span> Create Ripples
       </div>
 
       <div class="divider"></div>
 
-      <p class="start-prompt">PRESS ANY KEY TO BEGIN</p>
+      <p class="start-prompt">CLICK TO BEGIN</p>
     </div>
   </div>
 
+  <div id="bpm-display"></div>
+
   <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
   <script src="sketch.js"></script>
+  <script>
+    // Update BPM display
+    setInterval(() => {
+      if (typeof bpm !== 'undefined') {
+        document.getElementById('bpm-display').textContent = bpm + ' BPM';
+      }
+    }, 100);
+  </script>
 </body>
 </html>
